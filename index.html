@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Solid Production</title>
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    <body>
+        <header>
+            <div class="logo">Solid Production</div>
+ 
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+ 
+            <nav id="nav">
+                <a href="#hero" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+            </nav>
+        </header>
+ 
+        <section id="hero" class="hero">
+            <div class="right">
+                <img src="Logo.png" alt="Solid Production Logo">
+            </div>
+ 
+            <div class="left">
+                <p class="eyebrow">Creative Team · 2026</p>
+                <h1>Bring Stories<br>to Life</h1>
+                <p>We are Solid Production, a creative team that produces videos, 
+                short films, and multimedia projects for school and creative productions.</p>
+ 
+                <div class="buttons">
+                    <a href="#gallery" class="btn filled">View Gallery</a>
+                    <a href="#about" class="btn outlined">About Us</a>
+                </div>
+            </div>    
+        </section>
+ 
+        <section id="about" class="about">
+            <p class="section-label">Who We Are</p>
+            <h2>About Us</h2>
+            <p>SOLID Production is a team that began in 2026, created by students of the College of 
+                Computer Studies focused on filmmaking, video editing, and multimedia design. We work 
+                together to create videos that tell meaningful stories and show our ideas through visuals. 
+                Our team combines creativity, teamwork, and passion to produce projects that are engaging 
+                and well-made.</p>
+ 
+            <div class="team-grid">
+                <div class="team-card">
+                    <h3>Actors &amp; Actresses</h3>
+                    <ul>
+                        <li>Remy Rose Jardinico</li>
+                        <li>Antonio Jubal Howem Dy</li>
+                        <li>CJ Cris Jayson Escoltos</li>
+                        <li>Julius Christian Perez</li>
+                        <li>Jonard Nagal</li>
+                    </ul>
+                </div>
+                <div class="team-card">
+                    <h3>Crew</h3>
+                    <ul>
+                        <li>Jelian Norte</li>
+                        <li>Janel Mirasol</li>
+                        <li>Bench Adrian Pana</li>
+                        <li>Argem Caraan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+ 
+        <section id="gallery" class="gallery">
+            <p class="section-label">Our Work</p>
+            <h2>Gallery</h2>
+ 
+            <div class="gallery-block award">
+                <p class="gallery-section-title">Award</p>
+                <div class="grid">
+                    <div class="card">
+                        <img src="award.png" alt="Award">
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="gallery-block">
+                <p class="gallery-section-title">Projects</p>
+                <div class="grid">
+                    <div class="card">
+                        <img src="project3.png" alt="Project 3">
+                    </div>
+                    <div class="card">
+                        <img src="project2.png" alt="Project 2">
+                    </div>
+                    <div class="card">
+                        <img src="project1.png" alt="Project 1">
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <footer>
+            <p>© 2026 Solid Production · All Rights Reserved</p>
+        </footer>
+ 
+        <script>
+            const toggle = document.getElementById("menu-toggle");
+            const nav = document.getElementById("nav");
+ 
+            toggle.addEventListener("click", () => {
+                nav.classList.toggle("active");
+                toggle.classList.toggle("open");
+            });
+ 
+            // Close nav when a link is clicked
+            nav.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    nav.classList.remove("active");
+                    toggle.classList.remove("open");
+                });
+            });
+ 
+            // Active link on scroll
+            const sections = document.querySelectorAll("section[id], footer[id]");
+            const navLinks = document.querySelectorAll("nav a");
+ 
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle(
+                                "active",
+                                link.getAttribute("href") === `#${entry.target.id}`
+                            );
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+ 
+            sections.forEach(s => observer.observe(s));
+        </script>
+    </body>
+</html>
